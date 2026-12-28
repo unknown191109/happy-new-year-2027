@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #08091c;
+  color: white;
+  overflow: hidden;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  overflow-y: auto;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* PAGE 1 */
+
+#page1 {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background: radial-gradient(ellipse at center, #17153c44, #08091c33);
+}
+
+.opening-content {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+  animation: contentAppear 1.5s ease both;
+}
+
+.small-intro {
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #d6c8ff;
+  margin-bottom: 20px;
+  animation: blurAppear 1.5s ease both;
+}
+
+.newyear-title {
+  font-size: clamp(43px, 11vw, 82px);
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -3px;
+
+  background: linear-gradient(
+    90deg,
+    #ff5d8f,
+    #ffcf5c,
+    #70eaff,
+    #c88bff,
+    #ff5d8f
+  );
+
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  animation:
+    blurAppear 2s ease both,
+    gradientMove 5s linear infinite,
+    titleFloat 3s ease-in-out infinite;
+
+  filter: drop-shadow(0 0 22px #ff82c955);
+}
+
+.year {
+  display: block;
+  font-size: clamp(75px, 19vw, 130px);
+  margin-top: 5px;
+  letter-spacing: 4px;
+}
+
+.opening-subtitle {
+  margin-top: 22px;
+  color: #d9d5f5;
+  font-size: 14px;
+  font-weight: 300;
+  animation: blurAppear 2.5s ease both;
+}
+
+.next-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 22px;
+  z-index: 10;
+  border: none;
+  border-radius: 15px;
+  padding: 15px 27px;
+  min-width: 130px;
+  background: linear-gradient(135deg, #ff6b9e, #a66bff);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 30px #c45bff55;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.next-btn:active {
+  transform: scale(.93);
+}
+
+@keyframes blurAppear {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientMove {
+  to { background-position: 300% center; }
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes contentAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* PAGE 2 */
+
+#page2 {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px 15px 95px;
+  background: #08091c55;
+}
+
+.photo-heading {
+  text-align: center;
+  margin-bottom: 22px;
+  animation: blurAppear 1s ease both;
+}
+
+.photo-heading h2 {
+  font-size: 25px;
+  color: #ffb9d5;
+  text-shadow: 0 0 15px #ff69a866;
+}
+
+.photo-heading p {
+  font-size: 12px;
+  color: #c9c5e3;
+  margin-top: 6px;
+}
+
+.photo-counter {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e4b5ff;
+  margin-top: 10px;
+}
+
+.photo-area {
+  width: min(82vw, 340px);
+  height: min(105vw, 430px);
+  max-height: 52vh;
+  position: relative;
+  perspective: 1000px;
+  margin-top: 3px;
+}
+
+.photo-card {
+  position: absolute;
+  inset: 0;
+  border: 7px solid #fff;
+  border-bottom: 45px solid #fff;
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 12px 35px #0008;
+  transition: transform .6s ease, opacity .5s ease;
+}
+
+.photo-card.back-one {
+  transform: rotate(-7deg) translate(-9px, 5px);
+  opacity: .55;
+}
+
+.photo-card.back-two {
+  transform: rotate(7deg) translate(9px, 3px);
+  opacity: .35;
+}
+
+.photo-card.front {
+  cursor: pointer;
+  overflow: hidden;
+  animation: photoEnter .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.photo-card.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card.front:active {
+  transform: scale(.96);
+}
+
+@keyframes photoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) rotate(5deg) scale(.92);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.photo-caption {
+  width: min(85vw, 350px);
+  min-height: 55px;
+  text-align: center;
+  margin-top: 22px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  animation: blurAppear .8s ease both;
+}
+
+.tap-hint {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #d5c5ed;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+/* PAGE 3 */
+
+#page3 {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px 20px;
+  background: #08091c77;
+}
+
+.ending-heading {
+  font-size: 25px;
+  color: #ffc2dc;
+  margin-bottom: 35px;
+  animation: blurAppear 1s ease both;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 230px;
+  height: 155px;
+  cursor: pointer;
+  perspective: 1000px;
+  transition: .7s ease;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #ff8eb8;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #ff70a855;
+  overflow: hidden;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 49%, #e66e9e 50%);
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, #ffb4d0, #f47da9);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffc0d7;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  z-index: 5;
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.open {
+  animation: envelopeDisappear 1.2s ease 1.1s forwards;
+}
+
+@keyframes envelopeDisappear {
+  to {
+    opacity: 0;
+    transform: translateY(60px) scale(.75);
+    visibility: hidden;
+  }
+}
+
+.open-letter-btn {
+  margin-top: 28px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6b9e, #a66bff);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.open-letter-btn:active {
+  transform: scale(.95);
+}
+
+.letter {
+  display: none;
+  width: min(90vw, 390px);
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 28px 23px;
+  background: #fff7ed;
+  color: #65445a;
+  border-radius: 8px;
+  box-shadow: 0 15px 45px #0006;
+  text-align: left;
+}
+
+.letter.show {
+  display: block;
+  animation: letterAppear 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(.8) rotate(3deg);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+.letter h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 18px;
+  color: #d65b91;
+}
+
+.letter p {
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.letter-sign {
+  margin-top: 20px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  text-align: right;
+  color: #d65b91;
+}
+
+.whatsapp-btn {
+  display: none;
+  margin-top: 22px;
+  padding: 14px 23px;
+  border-radius: 13px;
+  background: #25d366;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 25px #25d36644;
+  animation: blurAppear .8s ease both;
+}
+
+.whatsapp-btn.show {
+  display: inline-block;
+}
+
+/* RESPONSIVE */
+
+@media (max-height: 700px) {
+  .photo-area {
+    max-height: 43vh;
+  }
+
+  .photo-heading {
+    margin-bottom: 12px;
+  }
+
+  .photo-caption {
+    margin-top: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1 -->
+
+<section id="page1" class="page active">
+
+  <div class="opening-content">
+
+    <p class="small-intro">SURPRISE KECIL BUAT KAMU</p>
+
+    <h1 class="newyear-title">
+      HAPPY<br>
+      NEW YEAR
+      <span class="year">2027</span>
+    </h1>
+
+    <p class="opening-subtitle">
+      tahun baru, cerita baru, dan lebih banyak kenangan☺️
+    </p>
+
+  </div>
+
+  <button class="next-btn" onclick="goToPhotos()">
+    Lanjut →
+  </button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section id="page2" class="page">
+
+  <div class="photo-heading">
+    <h2>Foto Princess ♡</h2>
+    <p>Pap Dari Princess Yang Cantik Imut Lucu(ga sampe 3 si yang official dari kamu😇).</p>
+    <div class="photo-counter" id="photoCounter">01 / 08</div>
+  </div>
+
+  <div class="photo-area">
+
+    <div class="photo-card back-two"></div>
+    <div class="photo-card back-one"></div>
+
+    <div class="photo-card front"
+         id="frontCard"
+         onclick="nextPhoto()">
+
+      <img id="photoImage"
+           src="foto/foto1.jpeg"
+           alt="Memory">
+
+    </div>
+
+  </div>
+
+  <p class="photo-caption" id="photoCaption">
+    ini cakep ♡
+  </p>
+
+  <p class="tap-hint">
+    Pencet fotonya buat lanjuutt ✨
+  </p>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section id="page3" class="page">
+
+  <h2 class="ending-heading">
+    Pesan buat kamu ♡
+  </h2>
+
+  <div class="envelope-wrapper" id="envelope">
+
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-heart">💌</div>
+    </div>
+
+  </div>
+
+  <button class="open-letter-btn"
+          id="openLetterBtn"
+          onclick="openLetter()">
+    buka suratnya ♡
+  </button>
+
+  <article class="letter" id="letter">
+
+    <h2>Happy New Year, Afliihhh ♡</h2>
+
+    <p id="letterText">Happy New Year 2027!
+
+Selamat tahun baru yaaa. tau gaa, tahun kemarin aku bahagia banget tauuu, soalnya kenapaaa? soalnya bisa ketemu dan deket sama kamuuu ☺️
+
+semua yang uda kita lalui taun kemariinn dari pas lomba, yang kita kerumah hantu ituuu di dufaann itu seru bangeettt, kocak bangeett kamu takut sampe lari jerit" 😭😭
+
+terus pas kita uda balik weha aku jadi sedih tauuu, kaya oh udah ya sampai sini doang, eh tapiii ternyata allah punya cara yang unik untuk mempertemukan seseorang 😇
+
+dan setelah aku deket sama kamuu aku makin emm gitu laaa 😇, pokonya bahagia banget dee bisa deket sama kamu, dari yang kita nobar film di zoom, kita call, pokonya pas kita spend waktu bareng rasanya tu kek beban pikiran dan hidup tu ilaangg gituu 😇
+
+makasi yaaa uda menutup tahun 2026 dengan kehadiran kamu di hidup akuuu, aku seneng banget bahagia bangeettt, dan semoga di tahun iniii kita bisa lebih sering ngabisin waktu bareengg, masih banyak hal yang pengen aku lakuin sama kamuu, kayaa belajar bareng laa, main game bareng laa, nobar film lagi laa, samaaa yang paling aku pengeenn perpul nanti bisa main sama kamuuu heheee 😇
+
+semoga tahun ini dan tahun" berikutnya dan selamanyaaa, aku tetep bisa bareng terus sama kamuuu, lopyuuu makasi buat semuanyaaa 🤗☺️🫰🫰 ♡</p>
+
+    <div class="letter-sign">
+      With love,<br>
+      Alfiinnn ♡
+    </div>
+
+  </article>
+
+  <a class="whatsapp-btn"
+     id="whatsappBtn"
+     href="https://wa.me/62XXXXXXXXXXX"
+     target="_blank"
+     rel="noopener">
+    Chat me on WhatsApp ♡
+  </a>
+
+</section>
+
+
+<script>
+
+/* NAVIGASI */
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+}
+
+function goToPhotos() {
+  showPage('page2');
+}
+
+
+/* DATA FOTO */
+
+const photos = [
+  {
+    src: 'foto/foto1.jpeg',
+    caption: 'Caption pertama ditulis di sini ♡'
+  },
+  {
+    src: 'foto/foto2.jpeg',
+    caption: 'ini apalagi ✨'
+  },
+  {
+    src: 'foto/foto3.jpeg',
+    caption: 'sumpaahh ini cakeepp bangeett ♡'
+  },
+  {
+    src: 'foto/foto4.jpeg',
+    caption: 'udah jelas lah ya no need to ask 🌷'
+  },
+  {
+    src: 'foto/foto5.jpeg',
+    caption: 'i2aspooo 💗'
+  },
+  {
+    src: 'foto/foto6.jpeg',
+    caption: 'gembel premiuumm ✨'
+  },
+  {
+    src: 'foto/foto7.jpeg',
+    caption: 'even to pun gabisa menghilangkan kecantikan kamu ♡'
+  },
+  {
+    src: 'foto/foto8.jpeg',
+    caption: 'nah iniii pap official 💌'
+  }
+];
+
+let currentPhoto = 0;
+
+function renderPhoto() {
+  const card = document.getElementById('frontCard');
+  const image = document.getElementById('photoImage');
+
+  card.classList.remove('front');
+  void card.offsetWidth;
+
+  image.src = photos[currentPhoto].src;
+  image.alt = `Memory ${currentPhoto + 1}`;
+
+  card.classList.add('front');
+
+  document.getElementById('photoCaption').textContent =
+    photos[currentPhoto].caption;
+
+  document.getElementById('photoCounter').textContent =
+    `${String(currentPhoto + 1).padStart(2, '0')} / 08`;
+}
+
+function nextPhoto() {
+  if (currentPhoto < photos.length - 1) {
+    currentPhoto++;
+    renderPhoto();
+  } else {
+    showEnvelope();
+  }
+}
+
+
+/* AMPLOP DAN SURAT */
+
+function showEnvelope() {
+  showPage('page3');
+}
+
+function openLetter() {
+  const envelope = document.getElementById('envelope');
+  const button = document.getElementById('openLetterBtn');
+  const letter = document.getElementById('letter');
+  const whatsapp = document.getElementById('whatsappBtn');
+
+  button.style.display = 'none';
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    envelope.style.display = 'none';
+    letter.classList.add('show');
+
+    setTimeout(() => {
+      whatsapp.classList.add('show');
+    }, 700);
+
+  }, 1700);
+}
+
+
+/* FIREWORKS ENGINE */
+
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+
+let W, H;
+let fireworks = [];
+let particles = [];
+let wordBursts = [];
+
+const words = [
+  'AWWW',
+  'ALYAAA',
+  'LOVE',
+  'AFLIIIH',
+  '2027',
+  'SWEET',
+  'CUTIE',
+  'AWEEE',
+  'FOREVER',
+  'HAPPY'
+];
+
+const colors = [
+  '#ff4f91',
+  '#ffd166',
+  '#65eaff',
+  '#b68cff',
+  '#7cffb2',
+  '#ff885e',
+  '#ffffff',
+  '#ff72e1'
+];
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = window.innerWidth;
+  H = window.innerHeight;
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+function randomColor() {
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function randomWord() {
+  return words[Math.floor(Math.random() * words.length)];
+}
+
+
+/* POSISI LEDAKAN */
+
+function randomTarget() {
+  let x, y;
+  const area = Math.floor(Math.random() * 4);
+
+  if (area === 0) {
+    x = W * 0.13;
+    y = H * (0.20 + Math.random() * 0.55);
+  }
+  else if (area === 1) {
+    x = W * 0.87;
+    y = H * (0.20 + Math.random() * 0.55);
+  }
+  else if (area === 2) {
+    x = W * (0.25 + Math.random() * 0.50);
+    y = H * 0.10;
+  }
+  else {
+    x = W * (0.25 + Math.random() * 0.50);
+    y = H * 0.90;
+  }
+
+  return { x, y };
+}
+
+
+/* ROKET */
+
+class Firework {
+  constructor() {
+    this.x = Math.random() * W;
+    this.y = H + 10;
+
+    const target = randomTarget();
+
+    this.targetX = target.x;
+    this.targetY = target.y;
+
+    this.speed = 4 + Math.random() * 3;
+    this.color = randomColor();
+  }
+
+  update() {
+    const dx = this.targetX - this.x;
+    const dy = this.targetY - this.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance <= this.speed) {
+      this.x = this.targetX;
+      this.y = this.targetY;
+
+      explode(this.x, this.y, this.color);
+      createWordBurst(this.x, this.y);
+
+      return false;
+    }
+
+    this.x += (dx / distance) * this.speed;
+    this.y += (dy / distance) * this.speed;
+
+    return true;
+  }
+
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = this.color;
+
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+
+/* PARTIKEL LEDAKAN BIASA */
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1.5 + Math.random() * 6;
+
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+
+    this.alpha = 1;
+    this.color = color;
+    this.size = Math.random() * 2.5 + 1;
+
+    this.friction = 0.975;
+    this.gravity = 0.025;
+  }
+
+  update() {
+    this.vx *= this.friction;
+    this.vy *= this.friction;
+    this.vy += this.gravity;
+
+    this.x += this.vx;
+    this.y += this.vy;
+
+    this.alpha -= 0.012;
+  }
+
+  draw() {
+    ctx.globalAlpha = Math.max(0, this.alpha);
+    ctx.fillStyle = this.color;
+
+    ctx.shadowBlur = 7;
+    ctx.shadowColor = this.color;
+
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+  }
+}
+
+function explode(x, y, color) {
+  for (let i = 0; i < 75; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+
+/* PARTIKEL PEMBENTUK TULISAN */
+
+function createWordBurst(centerX, centerY) {
+  const word = randomWord();
+
+  const offscreen = document.createElement('canvas');
+  const octx = offscreen.getContext('2d');
+
+  const maxWidth = Math.min(W * 0.58, 280);
+
+  let fontSize = Math.min(
+    38,
+    maxWidth / (word.length * 0.62)
+  );
+
+  fontSize = Math.max(fontSize, 19);
+
+  offscreen.width = W;
+  offscreen.height = H;
+
+  // Font kembali tebal
+  octx.font = `800 ${fontSize}px Poppins, sans-serif`;
+  octx.textAlign = 'center';
+  octx.textBaseline = 'middle';
+  octx.fillStyle = '#ffffff';
+
+  octx.fillText(word, centerX, centerY, maxWidth);
+
+  const imageData = octx.getImageData(0, 0, W, H).data;
+  const targets = [];
+
+  // Partikel lebih rapat
+  for (let y = 0; y < H; y += 3) {
+    for (let x = 0; x < W; x += 3) {
+      const alpha = imageData[(y * W + x) * 4 + 3];
+
+      if (alpha > 100) {
+        targets.push({ x, y });
+      }
+    }
+  }
+
+  const burst = {
+    particles: [],
+    life: 1
+  };
+
+  targets.forEach(target => {
+
+    // Warna disusun lebih teratur agar huruf tetap terbaca
+    const color = colors[
+      Math.floor(target.x / 35 + target.y / 35) % colors.length
+    ];
+
+    burst.particles.push({
+      x: centerX + (Math.random() - 0.5) * 55,
+      y: centerY + (Math.random() - 0.5) * 55,
+
+      targetX: target.x,
+      targetY: target.y,
+
+      color: color,
+
+      // Partikel lebih besar
+      size: 1.5 + Math.random() * 0.8
+    });
+  });
+
+  wordBursts.push(burst);
+
+  // Batasi jumlah tulisan aktif
+  if (wordBursts.length > 8) {
+    wordBursts.shift();
+  }
+}
+
+
+/* ANIMASI UTAMA */
+
+function animate() {
+  ctx.fillStyle = 'rgba(8, 9, 28, 0.17)';
+  ctx.fillRect(0, 0, W, H);
+
+  // Frekuensi roket
+  if (Math.random() < 0.035) {
+    fireworks.push(new Firework());
+  }
+
+  fireworks = fireworks.filter(firework => {
+    const alive = firework.update();
+
+    if (alive) {
+      firework.draw();
+    }
+
+    return alive;
+  });
+
+  particles.forEach(particle => {
+    particle.update();
+    particle.draw();
+  });
+
+  particles = particles.filter(p => p.alpha > 0);
+
+  // Animasi pembentukan tulisan
+  wordBursts.forEach(burst => {
+    burst.life -= 0.004;
+
+    burst.particles.forEach(p => {
+
+      // Gerakan partikel lebih cepat menuju bentuk huruf
+      p.x += (p.targetX - p.x) * 0.10;
+      p.y += (p.targetY - p.y) * 0.10;
+
+      ctx.globalAlpha = Math.max(0, burst.life);
+      ctx.fillStyle = p.color;
+
+      // Glow cukup terang, tetapi tidak menutupi huruf
+      ctx.shadowBlur = 5;
+      ctx.shadowColor = p.color;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    });
+  });
+
+  wordBursts = wordBursts.filter(burst => burst.life > 0);
+
+  requestAnimationFrame(animate);
+}
+
+
+/* MULAI */
+
+resizeCanvas();
+animate();
+
+</script>
+
+</body>
+</html>
+
